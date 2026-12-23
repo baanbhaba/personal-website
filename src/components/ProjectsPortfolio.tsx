@@ -97,7 +97,7 @@ export default function ProjectsPortfolio() {
         .animate-sushi-belt {
           display: flex;
           width: max-content;
-          animation: sushi-belt 22s linear infinite;
+          animation: sushi-belt 30s linear infinite;
         }
         .sushi-belt-wrapper:hover .animate-sushi-belt {
           animation-play-state: paused;
