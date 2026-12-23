@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Gamepad2, Zap, RotateCcw } from 'lucide-react';
 
 interface MiniArcadeProps {
@@ -25,14 +25,53 @@ function checkWinner(board: Array<'X' | 'O' | null>): 'X' | 'O' | 'DRAW' | null 
   return board.every(Boolean) ? 'DRAW' : null;
 }
 
+function getBotMove(board: Array<'X' | 'O' | null>): number {
+  const empty = board.map((v, i) => (v === null ? i : -1)).filter((i) => i !== -1);
+  if (empty.length === 0) return -1;
+
+  // 1. Win if possible
+  for (const idx of empty) {
+    const copy = [...board];
+    copy[idx] = 'O';
+    if (checkWinner(copy) === 'O') return idx;
+  }
+  // 2. Block X if needed
+  for (const idx of empty) {
+    const copy = [...board];
+    copy[idx] = 'X';
+    if (checkWinner(copy) === 'X') return idx;
+  }
+  // 3. Take center or random
+  if (board[4] === null) return 4;
+  return empty[Math.floor(Math.random() * empty.length)]!;
+}
+
 export default function MiniArcade({ onLaunchSnake }: MiniArcadeProps) {
-  // Tic-Tac-Toe state
+  // Tic-Tac-Toe state (solo vs bot by default)
   const [board, setBoard] = useState<Array<'X' | 'O' | null>>(Array(9).fill(null));
   const [isX, setIsX] = useState(true);
+  const [soloMode, setSoloMode] = useState(true);
   const winner = checkWinner(board);
+
+  useEffect(() => {
+    if (!soloMode || isX || winner) return;
+    const timer = setTimeout(() => {
+      const move = getBotMove(board);
+      if (move !== -1) {
+        setBoard((prev) => {
+          const next = [...prev];
+          next[move] = 'O';
+          return next;
+        });
+        setIsX(true);
+      }
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [board, isX, soloMode, winner]);
 
   const handleCellClick = (idx: number) => {
     if (board[idx] || winner) return;
+    if (soloMode && !isX) return;
     const next = [...board];
     next[idx] = isX ? 'X' : 'O';
     setBoard(next);
@@ -102,14 +141,27 @@ export default function MiniArcade({ onLaunchSnake }: MiniArcadeProps) {
         <div className="p-3 rounded-xl bg-black/40 border border-white/15 flex flex-col justify-between">
           <div className="flex items-center justify-between mb-2">
             <span className="font-bold text-white">TIC-TAC-TOE</span>
-            <button
-              type="button"
-              onClick={resetTTT}
-              className="text-gray-400 hover:text-saffron cursor-pointer"
-              title="Reset"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setSoloMode((s) => !s);
+                  resetTTT();
+                }}
+                className="px-1.5 py-0.5 rounded bg-white/10 hover:bg-saffron hover:text-black text-[10px] font-bold text-saffron border border-white/15 cursor-pointer transition-colors"
+                title="Toggle Solo vs 2-Player"
+              >
+                {soloMode ? '1P' : '2P'}
+              </button>
+              <button
+                type="button"
+                onClick={resetTTT}
+                className="text-gray-400 hover:text-saffron cursor-pointer"
+                title="Reset"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
 
           <div className="grid grid-cols-3 gap-1.5 w-32 mx-auto my-1">
@@ -131,8 +183,16 @@ export default function MiniArcade({ onLaunchSnake }: MiniArcadeProps) {
             {winner === 'DRAW'
               ? 'Draw!'
               : winner
-                ? `${winner} wins!`
-                : `Turn: ${isX ? 'X' : 'O'}`}
+                ? soloMode
+                  ? winner === 'X'
+                    ? 'You win!'
+                    : 'Bot wins!'
+                  : `${winner} wins!`
+                : soloMode
+                  ? isX
+                    ? 'Your turn (X)'
+                    : 'Bot thinking...'
+                  : `Turn: ${isX ? 'X' : 'O'}`}
           </div>
         </div>
 
