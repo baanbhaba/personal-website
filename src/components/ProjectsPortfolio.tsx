@@ -24,7 +24,7 @@ const FALLBACK_REPOS: GithubRepo[] = [
   {
     id: 1,
     name: 'dotfiles',
-    description: '3-theme Hyprland & Wayland rice (Charcoal, Jaipur, ColorBlock) — Neovim, Waybar, Kitty, Rofi & custom workflow scripts.',
+    description: 'Hyprland and Wayland dotfiles (Charcoal, Jaipur, ColorBlock) for Neovim, Waybar, Kitty, and Rofi.',
     html_url: 'https://github.com/baanbhaba/dotfiles',
     stargazers_count: 0,
     forks_count: 0,
@@ -35,7 +35,7 @@ const FALLBACK_REPOS: GithubRepo[] = [
   {
     id: 2,
     name: 'personal-website',
-    description: 'Neobrutalist personal portfolio with a 60fps Snake arcade, Web Audio chimes, live GitHub sushi-belt & photography.',
+    description: 'Personal portfolio site built with React, TypeScript, and Tailwind.',
     html_url: 'https://github.com/baanbhaba/personal-website',
     homepage: 'https://baanbhaba.dev',
     stargazers_count: 0,
@@ -47,7 +47,7 @@ const FALLBACK_REPOS: GithubRepo[] = [
   {
     id: 3,
     name: 'project-alchemi',
-    description: 'Creative front-end alchemy lab — experimental UI patterns, micro-interactions, and visual sandboxes.',
+    description: 'Front-end sandbox for UI patterns and interactions.',
     html_url: 'https://github.com/baanbhaba/project-alchemi',
     stargazers_count: 0,
     forks_count: 0,
@@ -58,15 +58,15 @@ const FALLBACK_REPOS: GithubRepo[] = [
 ];
 
 const REPO_DESCRIPTIONS: Record<string, string> = {
-  baanbhaba: 'GitHub profile README — Arch Linux, Hyprland, and full-stack dev stats & intro.',
-  'bettea-note': 'Minimalist note-taking web app with clean typography and fast local editing.',
-  bread: 'Lightweight web experiment & UI playground.',
-  dotfiles: '3-theme Hyprland & Wayland rice (Charcoal, Jaipur, ColorBlock) — Neovim, Waybar, Kitty, Rofi & custom workflow scripts.',
-  kuro: 'Dark-themed terminal & desktop utility project.',
-  'personal-website': 'Neobrutalist personal portfolio with a 60fps Snake arcade, Web Audio chimes, live GitHub sushi-belt & photography.',
-  'project-alchemi': 'Creative front-end alchemy lab — experimental UI patterns, micro-interactions, and visual sandboxes.',
-  'project-vega': 'Web application project exploring modern front-end architecture and interactive layouts.',
-  'retro-cam': 'Retro camera & photography web app with vintage film aesthetics.',
+  baanbhaba: 'GitHub profile README.',
+  'bettea-note': 'Minimal note-taking web app with local editing.',
+  bread: 'Small web experiment and UI testbed.',
+  dotfiles: 'Hyprland and Wayland dotfiles (Charcoal, Jaipur, ColorBlock) for Neovim, Waybar, Kitty, and Rofi.',
+  kuro: 'Dark-themed terminal and desktop utility.',
+  'personal-website': 'Personal portfolio site built with React, TypeScript, and Tailwind.',
+  'project-alchemi': 'Front-end sandbox for UI patterns and interactions.',
+  'project-vega': 'Web app exploring front-end architecture and layouts.',
+  'retro-cam': 'Browser-based camera app with film-style filters.',
 };
 
 export default function ProjectsPortfolio() {
