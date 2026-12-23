@@ -315,14 +315,16 @@ export default function PhotoFrames() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-[#120b0a]/95 backdrop-blur-md flex items-center justify-center p-3 sm:p-6"
+            transition={{ duration: 0.16, ease: 'easeOut' }}
+            className="fixed inset-0 z-50 bg-[#120b0a]/90 flex items-center justify-center p-3 sm:p-6"
             onClick={() => setLightboxOpen(false)}
           >
             {/* Outer Widescreen Box */}
             <motion.div
-              initial={{ scale: 0.95, y: 15 }}
-              animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.95, y: 15 }}
+              initial={{ opacity: 0, scale: 0.98 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.98 }}
+              transition={{ duration: 0.16, ease: 'easeOut' }}
               onClick={(e: React.MouseEvent) => e.stopPropagation()}
               className="bg-cream border-4 border-black rounded-2xl w-full max-w-5xl max-h-[92vh] shadow-solid-dark relative overflow-hidden flex flex-col lg:flex-row"
             >
