@@ -325,7 +325,7 @@ SUPER + Drag Mouse   -> Move/Resize Window`;else if(J==="quote"||J==="status"){c
         .animate-sushi-belt {
           display: flex;
           width: max-content;
-          animation: sushi-belt 30s linear infinite;
+          animation: sushi-belt 50s linear infinite;
         }
         .sushi-belt-wrapper:hover .animate-sushi-belt {
           animation-play-state: paused;
