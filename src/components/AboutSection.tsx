@@ -76,9 +76,12 @@ export default function AboutSection() {
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const snakeRef = useRef<Array<{ x: number; y: number }>>([{ x: 10, y: 10 }]);
+  const prevSnakeRef = useRef<Array<{ x: number; y: number }>>([{ x: 10, y: 10 }]);
   const foodRef = useRef<{ x: number; y: number }>({ x: 15, y: 15 });
   const dirRef = useRef<{ x: number; y: number }>({ x: 1, y: 0 });
-  const gameLoopRef = useRef<any>(null);
+  const lastDirRef = useRef<{ x: number; y: number }>({ x: 1, y: 0 });
+  const gameOverRef = useRef<boolean>(false);
+  const lastTickRef = useRef<number>(0);
 
   const [terminalHistory, setTerminalHistory] = useState<Array<{ cmd: string; out: string }>>([
     { cmd: 'whoami', out: 'anirbaan haldar' },
@@ -93,11 +96,27 @@ export default function AboutSection() {
 
   const [copiedText, setCopiedText] = useState(false);
 
+  const spawnFood = (snake: Array<{ x: number; y: number }>) => {
+    let pos: { x: number; y: number };
+    do {
+      pos = {
+        x: Math.floor(Math.random() * 20),
+        y: Math.floor(Math.random() * 20)
+      };
+    } while (snake.some(seg => seg.x === pos.x && seg.y === pos.y));
+    return pos;
+  };
+
   // Snake Game Engine Initialization
   const startSnakeGame = () => {
-    snakeRef.current = [{ x: 10, y: 10 }, { x: 9, y: 10 }, { x: 8, y: 10 }];
-    foodRef.current = { x: Math.floor(Math.random() * 19), y: Math.floor(Math.random() * 19) };
+    const initialSnake = [{ x: 10, y: 10 }, { x: 9, y: 10 }, { x: 8, y: 10 }];
+    snakeRef.current = initialSnake;
+    prevSnakeRef.current = initialSnake.map(s => ({ ...s }));
+    foodRef.current = spawnFood(initialSnake);
     dirRef.current = { x: 1, y: 0 };
+    lastDirRef.current = { x: 1, y: 0 };
+    gameOverRef.current = false;
+    lastTickRef.current = performance.now();
     setSnakeScore(0);
     setSnakeGameOver(false);
   };
@@ -119,93 +138,92 @@ export default function AboutSection() {
         startSnakeGame();
         return;
       }
-      if (['ArrowUp', 'KeyW'].includes(e.code) && dirRef.current.y === 0) dirRef.current = { x: 0, y: -1 };
-      if (['ArrowDown', 'KeyS'].includes(e.code) && dirRef.current.y === 0) dirRef.current = { x: 0, y: 1 };
-      if (['ArrowLeft', 'KeyA'].includes(e.code) && dirRef.current.x === 0) dirRef.current = { x: -1, y: 0 };
-      if (['ArrowRight', 'KeyD'].includes(e.code) && dirRef.current.x === 0) dirRef.current = { x: 1, y: 0 };
+      if (gameOverRef.current) return;
+
+      if (['ArrowUp', 'KeyW'].includes(e.code) && lastDirRef.current.y === 0) dirRef.current = { x: 0, y: -1 };
+      if (['ArrowDown', 'KeyS'].includes(e.code) && lastDirRef.current.y === 0) dirRef.current = { x: 0, y: 1 };
+      if (['ArrowLeft', 'KeyA'].includes(e.code) && lastDirRef.current.x === 0) dirRef.current = { x: -1, y: 0 };
+      if (['ArrowRight', 'KeyD'].includes(e.code) && lastDirRef.current.x === 0) dirRef.current = { x: 1, y: 0 };
     };
 
     window.addEventListener('keydown', handleKeyDown, { capture: true });
 
     const TICK_MS = 100;
-    let lastTick = performance.now();
-    let prevSnake = [...snakeRef.current];
     let rafId = 0;
 
     const renderLoop = (now: number) => {
-      if (!canvasRef.current) return;
-      const ctx = canvasRef.current.getContext('2d');
-      if (!ctx) return;
+      if (canvasRef.current) {
+        const ctx = canvasRef.current.getContext('2d');
+        if (ctx) {
+          if (!gameOverRef.current && now - lastTickRef.current >= TICK_MS) {
+            lastTickRef.current = now;
+            prevSnakeRef.current = snakeRef.current.map(s => ({ ...s }));
+            const snake = [...snakeRef.current];
+            lastDirRef.current = { ...dirRef.current };
+            const head = { x: snake[0]!.x + dirRef.current.x, y: snake[0]!.y + dirRef.current.y };
 
-      if (now - lastTick >= TICK_MS) {
-        lastTick = now;
-        prevSnake = snakeRef.current.map(s => ({ ...s }));
-        const snake = [...snakeRef.current];
-        const head = { x: snake[0]!.x + dirRef.current.x, y: snake[0]!.y + dirRef.current.y };
+            if (
+              head.x < 0 || head.x >= 20 || head.y < 0 || head.y >= 20 ||
+              snake.some(segment => segment.x === head.x && segment.y === head.y)
+            ) {
+              gameOverRef.current = true;
+              setSnakeGameOver(true);
+            } else {
+              snake.unshift(head);
 
-        if (
-          head.x < 0 || head.x >= 20 || head.y < 0 || head.y >= 20 ||
-          snake.some(segment => segment.x === head.x && segment.y === head.y)
-        ) {
-          setSnakeGameOver(true);
-          return;
-        }
+              if (head.x === foodRef.current.x && head.y === foodRef.current.y) {
+                setSnakeScore(prev => {
+                  const next = prev + 10;
+                  setSnakeHighScore(hs => Math.max(hs, next));
+                  return next;
+                });
+                foodRef.current = spawnFood(snake);
+              } else {
+                snake.pop();
+              }
 
-        snake.unshift(head);
+              snakeRef.current = snake;
+            }
+          }
 
-        if (head.x === foodRef.current.x && head.y === foodRef.current.y) {
-          setSnakeScore(prev => {
-            const next = prev + 10;
-            if (next > snakeHighScore) setSnakeHighScore(next);
-            return next;
+          const t = gameOverRef.current ? 1 : Math.min((now - lastTickRef.current) / TICK_MS, 1);
+
+          // Draw Grid Frame
+          ctx.fillStyle = '#120b0a';
+          ctx.fillRect(0, 0, 300, 300);
+
+          // Subtle grid lines
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
+          ctx.lineWidth = 1;
+          for (let g = 15; g < 300; g += 15) {
+            ctx.beginPath();
+            ctx.moveTo(g, 0);
+            ctx.lineTo(g, 300);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(0, g);
+            ctx.lineTo(300, g);
+            ctx.stroke();
+          }
+
+          // Draw Food (saffron with black border)
+          ctx.fillStyle = '#f4a300';
+          ctx.beginPath();
+          ctx.roundRect(foodRef.current.x * 15 + 2, foodRef.current.y * 15 + 2, 11, 11, 3);
+          ctx.fill();
+
+          // Draw Interpolated Snake (60fps, rounded)
+          snakeRef.current.forEach((seg, i) => {
+            const prev = prevSnakeRef.current[i] || seg;
+            const ix = prev.x + (seg.x - prev.x) * t;
+            const iy = prev.y + (seg.y - prev.y) * t;
+            ctx.fillStyle = i === 0 ? '#f4a300' : i % 2 === 0 ? '#c85a32' : '#a43152';
+            ctx.beginPath();
+            ctx.roundRect(ix * 15 + 1, iy * 15 + 1, 13, 13, i === 0 ? 4 : 3);
+            ctx.fill();
           });
-          foodRef.current = {
-            x: Math.floor(Math.random() * 20),
-            y: Math.floor(Math.random() * 20)
-          };
-        } else {
-          snake.pop();
         }
-
-        snakeRef.current = snake;
       }
-
-      const t = Math.min((now - lastTick) / TICK_MS, 1);
-
-      // Draw Grid Frame
-      ctx.fillStyle = '#120b0a';
-      ctx.fillRect(0, 0, 300, 300);
-
-      // Subtle grid lines
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
-      ctx.lineWidth = 1;
-      for (let g = 15; g < 300; g += 15) {
-        ctx.beginPath();
-        ctx.moveTo(g, 0);
-        ctx.lineTo(g, 300);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(0, g);
-        ctx.lineTo(300, g);
-        ctx.stroke();
-      }
-
-      // Draw Food (saffron with black border)
-      ctx.fillStyle = '#f4a300';
-      ctx.beginPath();
-      ctx.roundRect(foodRef.current.x * 15 + 2, foodRef.current.y * 15 + 2, 11, 11, 3);
-      ctx.fill();
-
-      // Draw Interpolated Snake (60fps, rounded)
-      snakeRef.current.forEach((seg, i) => {
-        const prev = prevSnake[i] || seg;
-        const ix = prev.x + (seg.x - prev.x) * t;
-        const iy = prev.y + (seg.y - prev.y) * t;
-        ctx.fillStyle = i === 0 ? '#f4a300' : i % 2 === 0 ? '#c85a32' : '#a43152';
-        ctx.beginPath();
-        ctx.roundRect(ix * 15 + 1, iy * 15 + 1, 13, 13, i === 0 ? 4 : 3);
-        ctx.fill();
-      });
 
       rafId = requestAnimationFrame(renderLoop);
     };
