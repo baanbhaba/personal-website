@@ -1,6 +1,6 @@
 /**
- * Pre-loaded Local Audio File Player
- * Loads static local audio files (/click.wav, /shutter.wav, /pop.wav) from the public/ folder for instant playback.
+ * Soft, Warm Web Audio Chimes & Sound Effects
+ * Synthesizes gentle sine/triangle tones with smooth envelopes to match the neobrutalist lo-fi vibe.
  */
 
 let soundMuted = false;
@@ -11,60 +11,78 @@ export const setSoundMuted = (muted: boolean) => {
 
 export const getSoundMuted = () => soundMuted;
 
-// Pre-create Audio Element pools for zero-delay instant playback
-const createAudioPool = (src: string, count = 4) => {
-  if (typeof window === 'undefined') return [];
-  const pool: HTMLAudioElement[] = [];
-  for (let i = 0; i < count; i++) {
-    const audio = new Audio(src);
-    audio.preload = 'auto';
-    audio.volume = 0.25;
-    pool.push(audio);
+let audioCtx: AudioContext | null = null;
+
+function getAudioContext(): AudioContext | null {
+  if (typeof window === 'undefined') return null;
+  if (!audioCtx) {
+    const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    if (Ctx) audioCtx = new Ctx();
   }
-  return pool;
-};
+  if (audioCtx && audioCtx.state === 'suspended') {
+    audioCtx.resume().catch(() => {});
+  }
+  return audioCtx;
+}
 
-const clickPool = createAudioPool('/click.wav');
-const shutterPool = createAudioPool('/shutter.wav');
-const popPool = createAudioPool('/pop.wav');
-const meowPool = createAudioPool('/cat_meow_306184.mp3?v=306184');
-meowPool.forEach((a) => { a.volume = 0.3; });
+function playSoftTone(freq: number, duration: number, type: OscillatorType = 'sine', peakGain = 0.08) {
+  if (soundMuted) return;
+  const ctx = getAudioContext();
+  if (!ctx) return;
 
-let clickIdx = 0;
-let shutterIdx = 0;
-let popIdx = 0;
+  const now = ctx.currentTime;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, now);
+
+  gain.gain.setValueAtTime(0.001, now);
+  gain.gain.exponentialRampToValueAtTime(peakGain, now + 0.012);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+
+  osc.start(now);
+  osc.stop(now + duration + 0.02);
+}
+
+const meowPool =
+  typeof window !== 'undefined'
+    ? Array.from({ length: 3 }, () => {
+        const a = new Audio('/cat_meow_306184.mp3?v=306184');
+        a.preload = 'auto';
+        a.volume = 0.2;
+        return a;
+      })
+    : [];
 let meowIdx = 0;
 
-const playFromPool = (pool: HTMLAudioElement[], getIdx: () => number, setIdx: (n: number) => void) => {
-  if (soundMuted || !pool.length) return;
-  const idx = getIdx();
-  const audio = pool[idx];
+export const playKeyClickSound = () => {
+  // Soft warm wood/marimba tap
+  playSoftTone(340, 0.06, 'sine', 0.05);
+};
+
+export const playShutterSound = () => {
+  // Gentle two-note warm camera chime
+  playSoftTone(520, 0.07, 'triangle', 0.05);
+  setTimeout(() => playSoftTone(680, 0.09, 'sine', 0.04), 35);
+};
+
+export const playBubblePopSound = () => {
+  // Soft rising lo-fi pop
+  playSoftTone(440, 0.08, 'sine', 0.06);
+};
+
+export const playPopSound = playBubblePopSound;
+
+export const playMeowSound = () => {
+  if (soundMuted || !meowPool.length) return;
+  const audio = meowPool[meowIdx];
   if (audio) {
     audio.currentTime = 0;
     audio.play().catch(() => {});
   }
-  setIdx((idx + 1) % pool.length);
-};
-
-export const playKeyClickSound = () => {
-  playFromPool(clickPool, () => clickIdx, (n) => { clickIdx = n; });
-};
-
-export const playShutterSound = () => {
-  playFromPool(shutterPool, () => shutterIdx, (n) => { shutterIdx = n; });
-};
-
-export const playPopSound = () => {
-  playFromPool(popPool, () => popIdx, (n) => { popIdx = n; });
-};
-
-export const playMeowSound = () => {
-  if (soundMuted || typeof window === 'undefined') return;
-  try {
-    const audio = new Audio('/cat_meow_306184.mp3?t=' + Date.now());
-    audio.volume = 0.95;
-    audio.play().catch(() => {});
-  } catch {
-    // Ignore audio play errors
-  }
+  meowIdx = (meowIdx + 1) % meowPool.length;
 };
