@@ -114,6 +114,10 @@ export default function AboutSection() {
         e.preventDefault();
       }
 
+      if (e.code === 'Space') {
+        startSnakeGame();
+        return;
+      }
       if (['ArrowUp', 'KeyW'].includes(e.code) && dirRef.current.y === 0) dirRef.current = { x: 0, y: -1 };
       if (['ArrowDown', 'KeyS'].includes(e.code) && dirRef.current.y === 0) dirRef.current = { x: 0, y: 1 };
       if (['ArrowLeft', 'KeyA'].includes(e.code) && dirRef.current.x === 0) dirRef.current = { x: -1, y: 0 };
