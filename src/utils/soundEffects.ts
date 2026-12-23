@@ -18,7 +18,7 @@ const createAudioPool = (src: string, count = 4) => {
   for (let i = 0; i < count; i++) {
     const audio = new Audio(src);
     audio.preload = 'auto';
-    audio.volume = 1.0;
+    audio.volume = 0.25;
     pool.push(audio);
   }
   return pool;
@@ -28,7 +28,7 @@ const clickPool = createAudioPool('/click.wav');
 const shutterPool = createAudioPool('/shutter.wav');
 const popPool = createAudioPool('/pop.wav');
 const meowPool = createAudioPool('/cat_meow_306184.mp3?v=306184');
-meowPool.forEach((a) => { a.volume = 0.95; });
+meowPool.forEach((a) => { a.volume = 0.3; });
 
 let clickIdx = 0;
 let shutterIdx = 0;

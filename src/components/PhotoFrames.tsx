@@ -204,7 +204,7 @@ export default function PhotoFrames() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="w-full bg-cream border-2 border-turmeric rounded-2xl p-5 md:p-8 shadow-solid-rose flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden transform -rotate-1 hover:rotate-0 hover:scale-[1.005] transition-transform duration-200 will-change-transform"
+          className="w-full bg-cream border-2 border-turmeric rounded-2xl p-5 md:p-8 shadow-solid-rose flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden transform -rotate-1 hover:rotate-0 hover:scale-[1.005] transition-transform duration-500 ease-out will-change-transform"
         >
           {/* Saffron design diamond background decoration */}
           <div className="absolute top-[-25px] left-[-25px] opacity-10">
@@ -276,7 +276,7 @@ export default function PhotoFrames() {
                 setLightboxOpen(true);
               }}
               whileHover={{ scale: 1.03 }}
-              className="w-48 h-64 md:w-52 md:h-72 bg-white p-2.5 pb-6 rounded shadow-md border border-gray-200 transform rotate-2 cursor-pointer transition-transform duration-200 flex-shrink-0 relative will-change-transform"
+              className="w-48 h-64 md:w-52 md:h-72 bg-white p-2.5 pb-6 rounded shadow-md border border-gray-200 transform rotate-2 cursor-pointer transition-transform duration-300 ease-out flex-shrink-0 relative will-change-transform"
               title="click to inspect photo in high res 📸"
             >
               <div className="w-full h-[85%] bg-gray-100 rounded overflow-hidden relative">
