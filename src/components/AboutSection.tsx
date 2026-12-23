@@ -122,41 +122,50 @@ export default function AboutSection() {
 
     window.addEventListener('keydown', handleKeyDown, { capture: true });
 
-    const interval = setInterval(() => {
+    const TICK_MS = 100;
+    let lastTick = performance.now();
+    let prevSnake = [...snakeRef.current];
+    let rafId = 0;
+
+    const renderLoop = (now: number) => {
       if (!canvasRef.current) return;
       const ctx = canvasRef.current.getContext('2d');
       if (!ctx) return;
 
-      const snake = [...snakeRef.current];
-      const head = { x: snake[0]!.x + dirRef.current.x, y: snake[0]!.y + dirRef.current.y };
+      if (now - lastTick >= TICK_MS) {
+        lastTick = now;
+        prevSnake = snakeRef.current.map(s => ({ ...s }));
+        const snake = [...snakeRef.current];
+        const head = { x: snake[0]!.x + dirRef.current.x, y: snake[0]!.y + dirRef.current.y };
 
-      // Wall / Self Collision Check
-      if (
-        head.x < 0 || head.x >= 20 || head.y < 0 || head.y >= 20 ||
-        snake.some(segment => segment.x === head.x && segment.y === head.y)
-      ) {
-        setSnakeGameOver(true);
-        return;
+        if (
+          head.x < 0 || head.x >= 20 || head.y < 0 || head.y >= 20 ||
+          snake.some(segment => segment.x === head.x && segment.y === head.y)
+        ) {
+          setSnakeGameOver(true);
+          return;
+        }
+
+        snake.unshift(head);
+
+        if (head.x === foodRef.current.x && head.y === foodRef.current.y) {
+          setSnakeScore(prev => {
+            const next = prev + 10;
+            if (next > snakeHighScore) setSnakeHighScore(next);
+            return next;
+          });
+          foodRef.current = {
+            x: Math.floor(Math.random() * 20),
+            y: Math.floor(Math.random() * 20)
+          };
+        } else {
+          snake.pop();
+        }
+
+        snakeRef.current = snake;
       }
 
-      snake.unshift(head);
-
-      // Food Collision Check
-      if (head.x === foodRef.current.x && head.y === foodRef.current.y) {
-        setSnakeScore(prev => {
-          const next = prev + 10;
-          if (next > snakeHighScore) setSnakeHighScore(next);
-          return next;
-        });
-        foodRef.current = {
-          x: Math.floor(Math.random() * 20),
-          y: Math.floor(Math.random() * 20)
-        };
-      } else {
-        snake.pop();
-      }
-
-      snakeRef.current = snake;
+      const t = Math.min((now - lastTick) / TICK_MS, 1);
 
       // Draw Grid Frame
       ctx.fillStyle = '#120b0a';
@@ -166,18 +175,23 @@ export default function AboutSection() {
       ctx.fillStyle = '#f4a300';
       ctx.fillRect(foodRef.current.x * 15 + 1, foodRef.current.y * 15 + 1, 13, 13);
 
-      // Draw Snake
-      snake.forEach((seg, i) => {
+      // Draw Interpolated Snake (60fps)
+      snakeRef.current.forEach((seg, i) => {
+        const prev = prevSnake[i] || seg;
+        const ix = prev.x + (seg.x - prev.x) * t;
+        const iy = prev.y + (seg.y - prev.y) * t;
         ctx.fillStyle = i === 0 ? '#4361ee' : '#a43152';
-        ctx.fillRect(seg.x * 15 + 1, seg.y * 15 + 1, 13, 13);
+        ctx.fillRect(ix * 15 + 1, iy * 15 + 1, 13, 13);
       });
-    }, 100);
 
-    gameLoopRef.current = interval;
+      rafId = requestAnimationFrame(renderLoop);
+    };
+
+    rafId = requestAnimationFrame(renderLoop);
 
     return () => {
       document.body.style.overflow = '';
-      clearInterval(interval);
+      cancelAnimationFrame(rafId);
       window.removeEventListener('keydown', handleKeyDown, { capture: true });
     };
   }, [snakeOpen]);
