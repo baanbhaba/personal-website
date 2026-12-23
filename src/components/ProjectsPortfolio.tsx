@@ -86,6 +86,7 @@ export default function ProjectsPortfolio() {
 
   const featured = repos[0];
   const beltRepos = repos.length > 1 ? repos.slice(1) : repos;
+  const seamlessHalf = [...beltRepos, ...beltRepos, ...beltRepos];
 
   return (
     <div className="bg-card-about border-2 border-black rounded-2xl p-6 md:p-8 shadow-solid-dark space-y-6">
@@ -189,7 +190,7 @@ export default function ProjectsPortfolio() {
       {/* Horizontal Rolling Sushi-Belt of Other Repos */}
       <div className="sushi-belt-wrapper relative overflow-hidden py-2">
         <div className="animate-sushi-belt gap-4">
-          {[...beltRepos, ...beltRepos].map((repo, idx) => (
+          {[...seamlessHalf, ...seamlessHalf].map((repo, idx) => (
             <a
               key={`${repo.id}-${idx}`}
               href={repo.html_url}
