@@ -24,7 +24,7 @@ const FALLBACK_REPOS: GithubRepo[] = [
   {
     id: 1,
     name: 'dotfiles',
-    description: 'Modular multi-theme Hyprland & Wayland desktop environment, Neovim, Waybar, Kitty, Rofi & custom scripts.',
+    description: '3-theme Hyprland & Wayland rice (Charcoal, Jaipur, ColorBlock) — Neovim, Waybar, Kitty, Rofi & custom workflow scripts.',
     html_url: 'https://github.com/baanbhaba/dotfiles',
     stargazers_count: 0,
     forks_count: 0,
@@ -35,7 +35,7 @@ const FALLBACK_REPOS: GithubRepo[] = [
   {
     id: 2,
     name: 'personal-website',
-    description: 'Personal portfolio website showcasing Linux rice, photography, and projects.',
+    description: 'Neobrutalist personal portfolio with a 60fps Snake arcade, Web Audio chimes, live GitHub sushi-belt & photography.',
     html_url: 'https://github.com/baanbhaba/personal-website',
     homepage: 'https://baanbhaba.dev',
     stargazers_count: 0,
@@ -47,7 +47,7 @@ const FALLBACK_REPOS: GithubRepo[] = [
   {
     id: 3,
     name: 'project-alchemi',
-    description: 'Experimental web application & creative front-end sandbox.',
+    description: 'Creative front-end alchemy lab — experimental UI patterns, micro-interactions, and visual sandboxes.',
     html_url: 'https://github.com/baanbhaba/project-alchemi',
     stargazers_count: 0,
     forks_count: 0,
@@ -58,9 +58,9 @@ const FALLBACK_REPOS: GithubRepo[] = [
 ];
 
 const REPO_DESCRIPTIONS: Record<string, string> = {
-  dotfiles: 'Modular multi-theme Hyprland & Wayland desktop environment, Neovim, Waybar, Kitty, Rofi & custom scripts.',
-  'personal-website': 'Personal portfolio website showcasing Linux rice, photography, and projects.',
-  'project-alchemi': 'Experimental web application & creative front-end sandbox.',
+  dotfiles: '3-theme Hyprland & Wayland rice (Charcoal, Jaipur, ColorBlock) — Neovim, Waybar, Kitty, Rofi & custom workflow scripts.',
+  'personal-website': 'Neobrutalist personal portfolio with a 60fps Snake arcade, Web Audio chimes, live GitHub sushi-belt & photography.',
+  'project-alchemi': 'Creative front-end alchemy lab — experimental UI patterns, micro-interactions, and visual sandboxes.',
 };
 
 export default function ProjectsPortfolio() {
