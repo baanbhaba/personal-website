@@ -106,9 +106,6 @@ export default function AboutSection() {
     if (!snakeOpen) return;
     startSnakeGame();
 
-    // Lock page background scrolling while playing Snake
-    document.body.style.overflow = 'hidden';
-
     const handleKeyDown = (e: KeyboardEvent) => {
       if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'KeyW', 'KeyS', 'KeyA', 'KeyD'].includes(e.code)) {
         e.preventDefault();
@@ -216,7 +213,6 @@ export default function AboutSection() {
     rafId = requestAnimationFrame(renderLoop);
 
     return () => {
-      document.body.style.overflow = '';
       cancelAnimationFrame(rafId);
       window.removeEventListener('keydown', handleKeyDown, { capture: true });
     };
