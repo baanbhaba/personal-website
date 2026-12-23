@@ -8,6 +8,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Terminal as TerminalIcon, Github, FolderGit2, Play, Check, ChevronRight, Sparkles, MapPin, Gamepad2, X, RefreshCw } from 'lucide-react';
 import { Dotfile } from '../types';
 import { playKeyClickSound } from '../utils/soundEffects';
+import MiniArcade from './MiniArcade';
 
 // Dotfiles & Projects Config Database
 const DOTFILES: Dotfile[] = [
@@ -358,7 +359,7 @@ SUPER + Drag Mouse   -> Move/Resize Window`;
                     activeTab === 'editor' ? 'bg-saffron text-black shadow' : 'text-dusty-rose hover:text-white'
                   }`}
                 >
-                  PROJECTS
+                  ARCADE
                 </button>
               </div>
             </div>
@@ -422,40 +423,9 @@ SUPER + Drag Mouse   -> Move/Resize Window`;
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    className="flex flex-col h-full"
+                    className="flex flex-col h-full overflow-y-auto"
                   >
-                    {/* File Selector Tabs */}
-                    <div className="flex overflow-x-auto border-b border-white/10 pb-2 mb-2 gap-1 scrollbar-none">
-                      {DOTFILES.map((file) => (
-                        <button
-                          key={file.name}
-                          onClick={() => setSelectedDotfile(file)}
-                          className={`px-2.5 py-1 rounded text-[10px] font-bold transition-all cursor-pointer ${
-                            selectedDotfile.name === file.name
-                              ? 'bg-saffron text-black'
-                              : 'bg-black/30 text-gray-400 hover:text-white'
-                          }`}
-                        >
-                          {file.name}
-                        </button>
-                      ))}
-                    </div>
-
-                    {/* Code display */}
-                    <div className="flex-1 overflow-y-auto bg-black/20 p-2 rounded border border-white/5 relative">
-                      {/* Copy action */}
-                      <button
-                        onClick={copyDotfiles}
-                        className="absolute top-2 right-2 p-1.5 rounded bg-black/60 hover:bg-black/80 border border-white/10 text-white transition-all cursor-pointer"
-                        title="Copy code"
-                      >
-                        {copiedText ? <Check className="w-3.5 h-3.5 text-green-400" /> : <FolderGit2 className="w-3.5 h-3.5" />}
-                      </button>
-                      
-                      <pre className="text-emerald-400 text-[11px] leading-relaxed select-text whitespace-pre overflow-x-auto">
-                        {selectedDotfile.content}
-                      </pre>
-                    </div>
+                    <MiniArcade onLaunchSnake={() => setSnakeOpen(true)} />
                   </motion.div>
                 )}
               </AnimatePresence>

@@ -16,7 +16,7 @@ import Footer from './components/Footer';
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-surface text-on-surface grain-overlay selection:bg-saffron selection:text-black">
+    <div className="min-h-screen bg-surface text-on-surface grain-overlay selection:bg-saffron selection:text-black overflow-x-hidden">
       {/* Navbar header */}
       <Navbar />
 
