@@ -1,8 +1,11 @@
 export default async function handler(req: any, res: any) {
-  const { slug } = req.query || {};
-  const targetUrl = slug
-    ? `https://unsplash.com/napi/photos/${encodeURIComponent(String(slug))}/statistics`
-    : 'https://unsplash.com/napi/users/baanbhaba/statistics';
+  const { slug, type } = req.query || {};
+  const targetUrl =
+    type === 'photos'
+      ? 'https://unsplash.com/napi/users/baanbhaba/photos?per_page=10&order_by=latest'
+      : slug
+        ? `https://unsplash.com/napi/photos/${encodeURIComponent(String(slug))}/statistics`
+        : 'https://unsplash.com/napi/users/baanbhaba/statistics';
 
   try {
     const upstream = await fetch(targetUrl, {

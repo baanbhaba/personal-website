@@ -84,6 +84,7 @@ const CURATED_FRAMES: PhotoFrame[] = [
 ];
 
 export default function PhotoFrames() {
+  const [frames, setFrames] = useState<PhotoFrame[]>(CURATED_FRAMES);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [lovedFrames, setLovedFrames] = useState<Record<string, boolean>>({});
@@ -136,11 +137,56 @@ export default function PhotoFrames() {
     };
 
     fetchLiveUnsplashStats();
+
+    const fetchLivePhotos = async () => {
+      try {
+        const res = await fetch('/api/unsplash?type=photos');
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!Array.isArray(data) || data.length === 0) return;
+
+        const mapped: PhotoFrame[] = data.map((item: any) => {
+          const existing = CURATED_FRAMES.find(f => f.unsplashUrl?.endsWith(item.id) || f.id === item.id);
+          if (existing) {
+            return {
+              ...existing,
+              views: item.views ? Number(item.views).toLocaleString('en-US') : existing.views,
+              downloads: item.downloads ? Number(item.downloads).toLocaleString('en-US') : existing.downloads,
+            };
+          }
+          const rawTitle = item.alt_description || item.description || 'Untitled Frame';
+          const title = rawTitle.charAt(0).toUpperCase() + rawTitle.slice(1);
+          return {
+            id: item.id,
+            url: item.urls?.regular || item.urls?.small || '',
+            title,
+            date: item.created_at ? new Date(item.created_at).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : 'Recent',
+            location: item.location?.name || 'India',
+            views: item.views ? Number(item.views).toLocaleString('en-US') : '—',
+            downloads: item.downloads ? Number(item.downloads).toLocaleString('en-US') : '—',
+            unsplashUrl: item.links?.html || `https://unsplash.com/photos/${item.id}`,
+            weirdLore: {
+              vibe: 'Freshly captured',
+              cameraSpec: item.exif?.model || 'Shot on digital / film',
+              weirdFact: item.description || item.alt_description || 'Uploaded to Unsplash.',
+            },
+          };
+        }).filter((p: PhotoFrame) => Boolean(p.url));
+
+        if (mapped.length > 0) {
+          setFrames(mapped);
+        }
+      } catch {
+        // Keep fallback FRAMES
+      }
+    };
+
+    fetchLivePhotos();
   }, []);
 
   // Fetch per-photo live statistics when lightbox is opened / photo changed
   useEffect(() => {
-    const activePhoto = CURATED_FRAMES[currentIndex];
+    const activePhoto = frames[currentIndex];
     if (!activePhoto || !activePhoto.unsplashUrl) return;
 
     // Extract photo slug from unsplashUrl (e.g. "https://unsplash.com/photos/9M-Y580a7wE" -> "9M-Y580a7wE")
@@ -171,21 +217,21 @@ export default function PhotoFrames() {
 
   const handleRollRandom = () => {
     playKeyClickSound();
-    let nextIdx = Math.floor(Math.random() * CURATED_FRAMES.length);
+    let nextIdx = Math.floor(Math.random() * frames.length);
     if (nextIdx === previewIndex) {
-      nextIdx = (previewIndex + 1) % CURATED_FRAMES.length;
+      nextIdx = (previewIndex + 1) % frames.length;
     }
     setPreviewIndex(nextIdx);
   };
 
   const handlePrev = () => {
     playShutterSound();
-    setCurrentIndex((prev) => (prev === 0 ? CURATED_FRAMES.length - 1 : prev - 1));
+    setCurrentIndex((prev) => (prev === 0 ? frames.length - 1 : prev - 1));
   };
 
   const handleNext = () => {
     playShutterSound();
-    setCurrentIndex((prev) => (prev === CURATED_FRAMES.length - 1 ? 0 : prev + 1));
+    setCurrentIndex((prev) => (prev === frames.length - 1 ? 0 : prev + 1));
   };
 
   const toggleLove = (id: string) => {
@@ -193,8 +239,8 @@ export default function PhotoFrames() {
     setLovedFrames((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  const activeFrame = CURATED_FRAMES[currentIndex]!;
-  const previewFrame = CURATED_FRAMES[previewIndex]!;
+  const activeFrame = frames[currentIndex]!;
+  const previewFrame = frames[previewIndex]!;
 
   return (
     <section id="photography" className="py-6 px-4 md:px-8 max-w-7xl mx-auto">
@@ -443,7 +489,7 @@ export default function PhotoFrames() {
                       GALLERY THUMBNAILS:
                     </span>
                     <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
-                      {CURATED_FRAMES.map((frame, index) => (
+                      {frames.map((frame, index) => (
                         <button
                           key={frame.id}
                           onClick={() => {
