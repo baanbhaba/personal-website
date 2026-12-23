@@ -69,7 +69,7 @@ export default function ProjectsPortfolio() {
   useEffect(() => {
     const fetchRepos = async () => {
       try {
-        const res = await fetch('https://api.github.com/users/baanbhaba/repos?sort=updated&per_page=12');
+        const res = await fetch('https://api.github.com/users/baanbhaba/repos?sort=updated&per_page=100');
         if (!res.ok) return;
         const data: GithubRepo[] = await res.json();
         const filtered = data.filter((r) => !r.fork);
