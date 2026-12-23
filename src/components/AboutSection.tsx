@@ -500,7 +500,7 @@ SUPER + Drag Mouse   -> Move/Resize Window`;
 
                 {/* Game Over Screen Overlay */}
                 {snakeGameOver && (
-                  <div className="absolute inset-0 bg-black/85 backdrop-blur-xs flex flex-col items-center justify-center p-4 space-y-3">
+                  <div className="absolute inset-0 bg-black/90 flex flex-col items-center justify-center p-4 space-y-3">
                     <div className="text-red-500 font-black text-xl tracking-widest animate-pulse">
                       GAME OVER 💀
                     </div>
