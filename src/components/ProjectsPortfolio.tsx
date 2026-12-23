@@ -72,9 +72,8 @@ export default function ProjectsPortfolio() {
         const res = await fetch('https://api.github.com/users/baanbhaba/repos?sort=updated&per_page=100');
         if (!res.ok) return;
         const data: GithubRepo[] = await res.json();
-        const filtered = data.filter((r) => !r.fork);
-        if (filtered.length > 0) {
-          setRepos(filtered);
+        if (data.length > 0) {
+          setRepos(data);
         }
       } catch {
         // Keep fallback repos if offline or rate-limited
