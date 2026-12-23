@@ -21,23 +21,23 @@ export default function App() {
       <Navbar />
 
       {/* Main Content Sections */}
-      <main className="space-y-4 pb-12">
+      <main className="space-y-12 pb-16">
         {/* Hero Section */}
         <Hero />
 
         {/* About & Linux Terminal Row */}
         <AboutSection />
 
-        {/* Photographic Frames & Music Synth Row */}
-        <PhotoFrames />
-
-        {/* Dedicated Skills Grid Showcase */}
-        <SkillsShowcase />
-
         {/* Git Projects Portfolio Section (Full Width) */}
         <section id="projects" className="py-6 px-4 md:px-8 max-w-7xl mx-auto">
           <ProjectsPortfolio />
         </section>
+
+        {/* Dedicated Skills Grid Showcase */}
+        <SkillsShowcase />
+
+        {/* Photographic Frames & Music Synth Row */}
+        <PhotoFrames />
 
         {/* Contact Guestbook Block */}
         <Guestbook />
