@@ -58,9 +58,15 @@ const FALLBACK_REPOS: GithubRepo[] = [
 ];
 
 const REPO_DESCRIPTIONS: Record<string, string> = {
+  baanbhaba: 'GitHub profile README — Arch Linux, Hyprland, and full-stack dev stats & intro.',
+  'bettea-note': 'Minimalist note-taking web app with clean typography and fast local editing.',
+  bread: 'Lightweight web experiment & UI playground.',
   dotfiles: '3-theme Hyprland & Wayland rice (Charcoal, Jaipur, ColorBlock) — Neovim, Waybar, Kitty, Rofi & custom workflow scripts.',
+  kuro: 'Dark-themed terminal & desktop utility project.',
   'personal-website': 'Neobrutalist personal portfolio with a 60fps Snake arcade, Web Audio chimes, live GitHub sushi-belt & photography.',
   'project-alchemi': 'Creative front-end alchemy lab — experimental UI patterns, micro-interactions, and visual sandboxes.',
+  'project-vega': 'Web application project exploring modern front-end architecture and interactive layouts.',
+  'retro-cam': 'Retro camera & photography web app with vintage film aesthetics.',
 };
 
 export default function ProjectsPortfolio() {
