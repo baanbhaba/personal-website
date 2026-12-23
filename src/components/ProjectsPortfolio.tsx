@@ -55,6 +55,72 @@ const FALLBACK_REPOS: GithubRepo[] = [
     updated_at: '2026-08-19T06:26:26Z',
     fork: false,
   },
+  {
+    id: 4,
+    name: 'bettea-note',
+    description: 'Minimal note-taking web app with local editing.',
+    html_url: 'https://github.com/baanbhaba/bettea-note',
+    stargazers_count: 0,
+    forks_count: 0,
+    language: 'TypeScript',
+    updated_at: '2026-08-18T00:00:00Z',
+    fork: false,
+  },
+  {
+    id: 5,
+    name: 'bread',
+    description: 'Small web experiment and UI testbed.',
+    html_url: 'https://github.com/baanbhaba/bread',
+    stargazers_count: 0,
+    forks_count: 0,
+    language: 'TypeScript',
+    updated_at: '2026-08-17T00:00:00Z',
+    fork: false,
+  },
+  {
+    id: 6,
+    name: 'kuro',
+    description: 'Dark-themed terminal and desktop utility.',
+    html_url: 'https://github.com/baanbhaba/kuro',
+    stargazers_count: 0,
+    forks_count: 0,
+    language: 'Shell',
+    updated_at: '2026-08-16T00:00:00Z',
+    fork: false,
+  },
+  {
+    id: 7,
+    name: 'project-vega',
+    description: 'Web app exploring front-end architecture and layouts.',
+    html_url: 'https://github.com/baanbhaba/project-vega',
+    stargazers_count: 0,
+    forks_count: 0,
+    language: 'TypeScript',
+    updated_at: '2026-08-15T00:00:00Z',
+    fork: false,
+  },
+  {
+    id: 8,
+    name: 'retro-cam',
+    description: 'Browser-based camera app with film-style filters.',
+    html_url: 'https://github.com/baanbhaba/retro-cam',
+    stargazers_count: 0,
+    forks_count: 0,
+    language: 'TypeScript',
+    updated_at: '2026-08-14T00:00:00Z',
+    fork: false,
+  },
+  {
+    id: 9,
+    name: 'baanbhaba',
+    description: 'GitHub profile README.',
+    html_url: 'https://github.com/baanbhaba/baanbhaba',
+    stargazers_count: 0,
+    forks_count: 0,
+    language: 'Markdown',
+    updated_at: '2026-08-13T00:00:00Z',
+    fork: false,
+  },
 ];
 
 const REPO_DESCRIPTIONS: Record<string, string> = {
@@ -156,7 +222,7 @@ export default function ProjectsPortfolio() {
           </div>
 
           <p className="text-sm md:text-base text-on-surface/80 leading-relaxed max-w-3xl">
-            {featured.description || REPO_DESCRIPTIONS[featured.name] || 'Open-source repository on GitHub.'}
+            {REPO_DESCRIPTIONS[featured.name] || featured.description || 'Open-source repository on GitHub.'}
           </p>
 
           <div className="mt-4 flex items-center gap-3 font-mono text-xs font-bold text-on-surface/75">
@@ -217,7 +283,7 @@ export default function ProjectsPortfolio() {
                   <ArrowUpRight className="w-4 h-4 text-on-surface/50 group-hover:text-terracotta shrink-0 transition-colors" />
                 </div>
                 <p className="text-xs text-on-surface/75 leading-relaxed line-clamp-2">
-                  {repo.description || REPO_DESCRIPTIONS[repo.name] || 'Open-source repository on GitHub.'}
+                  {REPO_DESCRIPTIONS[repo.name] || repo.description || 'Open-source repository on GitHub.'}
                 </p>
               </div>
 
