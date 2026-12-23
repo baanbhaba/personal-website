@@ -114,6 +114,10 @@ export default function AboutSection() {
         e.preventDefault();
       }
 
+      if (e.code === 'Escape') {
+        setSnakeOpen(false);
+        return;
+      }
       if (e.code === 'Space') {
         startSnakeGame();
         return;
@@ -175,17 +179,35 @@ export default function AboutSection() {
       ctx.fillStyle = '#120b0a';
       ctx.fillRect(0, 0, 300, 300);
 
-      // Draw Food
-      ctx.fillStyle = '#f4a300';
-      ctx.fillRect(foodRef.current.x * 15 + 1, foodRef.current.y * 15 + 1, 13, 13);
+      // Subtle grid lines
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
+      ctx.lineWidth = 1;
+      for (let g = 15; g < 300; g += 15) {
+        ctx.beginPath();
+        ctx.moveTo(g, 0);
+        ctx.lineTo(g, 300);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(0, g);
+        ctx.lineTo(300, g);
+        ctx.stroke();
+      }
 
-      // Draw Interpolated Snake (60fps)
+      // Draw Food (saffron with black border)
+      ctx.fillStyle = '#f4a300';
+      ctx.beginPath();
+      ctx.roundRect(foodRef.current.x * 15 + 2, foodRef.current.y * 15 + 2, 11, 11, 3);
+      ctx.fill();
+
+      // Draw Interpolated Snake (60fps, rounded)
       snakeRef.current.forEach((seg, i) => {
         const prev = prevSnake[i] || seg;
         const ix = prev.x + (seg.x - prev.x) * t;
         const iy = prev.y + (seg.y - prev.y) * t;
-        ctx.fillStyle = i === 0 ? '#4361ee' : '#a43152';
-        ctx.fillRect(ix * 15 + 1, iy * 15 + 1, 13, 13);
+        ctx.fillStyle = i === 0 ? '#f4a300' : i % 2 === 0 ? '#c85a32' : '#a43152';
+        ctx.beginPath();
+        ctx.roundRect(ix * 15 + 1, iy * 15 + 1, 13, 13, i === 0 ? 4 : 3);
+        ctx.fill();
       });
 
       rafId = requestAnimationFrame(renderLoop);
