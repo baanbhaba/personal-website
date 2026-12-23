@@ -117,7 +117,7 @@ export default function PhotoFrames() {
   useEffect(() => {
     const fetchLiveUnsplashStats = async () => {
       try {
-        const res = await fetch('https://unsplash.com/napi/users/baanbhaba/statistics');
+        const res = await fetch('/api/unsplash');
         if (!res.ok) return;
         const data = await res.json();
         if (data && data.views && data.downloads) {
@@ -150,7 +150,7 @@ export default function PhotoFrames() {
 
     const fetchSinglePhotoStats = async () => {
       try {
-        const res = await fetch(`https://unsplash.com/napi/photos/${slug}/statistics`);
+        const res = await fetch(`/api/unsplash?slug=${encodeURIComponent(slug)}`);
         if (!res.ok) return;
         const data = await res.json();
         if (data && data.views && data.downloads) {
