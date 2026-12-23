@@ -12,6 +12,7 @@ export interface GithubRepo {
   name: string;
   description: string | null;
   html_url: string;
+  homepage?: string | null;
   stargazers_count: number;
   forks_count: number;
   language: string | null;
@@ -36,6 +37,7 @@ const FALLBACK_REPOS: GithubRepo[] = [
     name: 'personal-website',
     description: 'Personal portfolio website showcasing Linux rice, photography, and projects.',
     html_url: 'https://github.com/baanbhaba/personal-website',
+    homepage: 'https://baanbhaba.dev',
     stargazers_count: 0,
     forks_count: 0,
     language: 'TypeScript',
@@ -165,6 +167,19 @@ export default function ProjectsPortfolio() {
               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-black/5 border border-black/15">
                 <GitFork className="w-3 h-3" />
                 {featured.forks_count}
+              </span>
+            )}
+            {featured.homepage && (
+              <span
+                onClick={(e: React.MouseEvent) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  window.open(featured.homepage!, '_blank', 'noreferrer');
+                }}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-saffron text-black border border-black hover:bg-turmeric transition-colors cursor-pointer"
+              >
+                Live Demo
+                <ArrowUpRight className="w-3 h-3" />
               </span>
             )}
           </div>
