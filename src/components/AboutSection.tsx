@@ -81,15 +81,13 @@ export default function AboutSection() {
 
   const [terminalHistory, setTerminalHistory] = useState<Array<{ cmd: string; out: string }>>([
     { cmd: 'whoami', out: 'anirbaan haldar' },
-    { cmd: 'fastfetch', out: `        ,\`''''.    OS ➜ Fedora Linux
-       |   ,.  |   KER ➜ Linux (Kernel 6.x)
-       |  |  '_'   UP  ➜ 99.9% Uptime
- ,....|  |..       MEM ➜ 20$ worth
-.'  _,|    ..'     WM  ➜ Wayland / Linux
-|  |   |  |        
-|  ',_,'  |        
- '.     ,'         
-   '''''             ` }
+    { cmd: 'fastfetch', out: `       /\\         OS ➜ Arch Linux
+      /  \\        KER ➜ Linux (Kernel 6.x)
+     /\\   \\       UP  ➜ 99.9% Uptime
+    /      \\      MEM ➜ 20$ worth
+   /   ,,   \\     WM  ➜ Wayland / Hyprland
+  /   |  |  -\\
+ /_-''    ''-_\\     ` }
   ]);
 
   const [copiedText, setCopiedText] = useState(false);
@@ -196,15 +194,13 @@ export default function AboutSection() {
       setSnakeOpen(true);
       out = 'Launching Snake Game 🐍... (Use Arrow Keys or WASD to control)';
     } else if (cmd === 'fastfetch' || cmd === 'neofetch') {
-      out = `        ,\`''''.    OS ➜ Fedora Linux
-       |   ,.  |   KER ➜ Linux (Kernel 6.x)
-       |  |  '_'   UP  ➜ 99.9% Uptime
- ,....|  |..       MEM ➜ 20$ worth
-.'  _,|    ..'     WM  ➜ Wayland / Linux
-|  |   |  |        
-|  ',_,'  |        
- '.     ,'         
-   '''''           `;
+      out = `       /\\         OS ➜ Arch Linux
+      /  \\        KER ➜ Linux (Kernel 6.x)
+     /\\   \\       UP  ➜ 99.9% Uptime
+    /      \\      MEM ➜ 20$ worth
+   /   ,,   \\     WM  ➜ Wayland / Hyprland
+  /   |  |  -\\
+ /_-''    ''-_\\   `;
     } else if (cmd === 'keybinds' || cmd === 'keys') {
       out = `LINUX KEYBINDINGS SHEET ⚡
 -----------------------------------------
@@ -467,7 +463,7 @@ SUPER + Drag Mouse   -> Move/Resize Window`;
           </div>
 
           <div className="text-[10px] text-dusty-rose/40 font-mono mt-4 pt-2 border-t border-white/5 flex justify-between">
-            <span>OS: Fedora // TERM: kitty</span>
+            <span>OS: Arch // TERM: kitty</span>
             <span>Made in Hyderabad with Love</span>
           </div>
         </motion.div>

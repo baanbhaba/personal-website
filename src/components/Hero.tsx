@@ -66,7 +66,7 @@ export default function Hero() {
             </h1>
             
             <p className="font-serif italic text-2xl md:text-3xl text-deep-rose tracking-wide">
-              A guy who mixes Fedora with Hyprland.
+              A guy who mixes Arch with Hyprland.
             </p>
             
             <div className="flex items-center gap-3 pt-2 text-on-surface">

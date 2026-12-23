@@ -24,7 +24,7 @@ const SKILL_CATEGORIES = [
     title: 'Linux & Customization',
     icon: Terminal,
     color: 'bg-indigo-blue text-white border-black',
-    skills: ['Fedora Linux', 'Wayland', 'Waybar', 'Kitty Terminal', 'Rofi', 'Dotfiles']
+    skills: ['Arch Linux', 'Wayland', 'Waybar', 'Kitty Terminal', 'Rofi', 'Dotfiles']
   },
   {
     title: 'Tools & Ecosystem',

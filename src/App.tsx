@@ -25,6 +25,9 @@ export default function App() {
         {/* Hero Section */}
         <Hero />
 
+        {/* Photographic Frames & Music Synth Row (border-to-border above bento boxes) */}
+        <PhotoFrames />
+
         {/* About & Linux Terminal Row */}
         <AboutSection />
 
@@ -35,9 +38,6 @@ export default function App() {
 
         {/* Dedicated Skills Grid Showcase */}
         <SkillsShowcase />
-
-        {/* Photographic Frames & Music Synth Row */}
-        <PhotoFrames />
 
         {/* Contact Guestbook Block */}
         <Guestbook />

@@ -130,10 +130,10 @@ export default function Navbar() {
   };
 
   const NAV_LINKS = [
-    { label: 'ABOUT', target: 'about' },
     { label: 'PHOTOGRAPHY', target: 'photography' },
-    { label: 'SKILLS', target: 'skills' },
+    { label: 'ABOUT', target: 'about' },
     { label: 'PROJECTS', target: 'projects' },
+    { label: 'SKILLS', target: 'skills' },
     { label: 'RÉSUMÉ', target: '/anirbaan_haldar_resume.pdf', external: true },
   ];
 
