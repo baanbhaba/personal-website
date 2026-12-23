@@ -97,7 +97,7 @@ export default function ProjectsPortfolio() {
         .animate-sushi-belt {
           display: flex;
           width: max-content;
-          animation: sushi-belt 28s linear infinite;
+          animation: sushi-belt 12s linear infinite;
         }
         .sushi-belt-wrapper:hover .animate-sushi-belt {
           animation-play-state: paused;
@@ -137,7 +137,7 @@ export default function ProjectsPortfolio() {
             <div className="flex items-center gap-2.5">
               <span className="inline-flex items-center gap-1 font-mono text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-terracotta text-white border-2 border-black">
                 <Pin className="w-3 h-3" />
-                Pinned
+                Pinned · Latest
               </span>
               <span className="font-mono text-lg md:text-xl font-bold text-on-surface group-hover:text-terracotta transition-colors">
                 {featured.name}
