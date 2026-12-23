@@ -15,6 +15,35 @@ import Guestbook from './components/Guestbook';
 import Footer from './components/Footer';
 
 export default function App() {
+  const isNotFound =
+    typeof window !== 'undefined' &&
+    window.location.pathname !== '/' &&
+    window.location.pathname !== '';
+
+  if (isNotFound) {
+    return (
+      <div className="min-h-screen bg-surface text-on-surface grain-overlay flex items-center justify-center p-6">
+        <div className="max-w-md w-full bg-card-about border-2 border-black rounded-2xl p-8 shadow-solid-dark text-center space-y-5">
+          <span className="inline-block font-display text-5xl text-black bg-saffron px-5 py-2 rounded-xl border-2 border-black shadow-solid-dark transform -rotate-2">
+            404
+          </span>
+          <h1 className="font-mono text-lg font-bold text-on-surface">
+            LOST IN THE TERMINAL
+          </h1>
+          <p className="font-mono text-xs text-on-surface/70">
+            The route <span className="text-terracotta font-bold">{window.location.pathname}</span> doesn&apos;t exist.
+          </p>
+          <a
+            href="/"
+            className="inline-block font-mono text-xs font-bold uppercase tracking-wider bg-terracotta text-white px-5 py-2.5 rounded-lg border-2 border-black shadow-solid-dark hover:bg-saffron hover:text-black transition-all"
+          >
+            cd ~ / Back Home
+          </a>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-surface text-on-surface grain-overlay selection:bg-saffron selection:text-black overflow-x-hidden">
       {/* Navbar header */}
