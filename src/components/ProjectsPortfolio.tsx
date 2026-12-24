@@ -47,7 +47,7 @@ const FALLBACK_REPOS: GithubRepo[] = [
   {
     id: 3,
     name: 'project-alchemi',
-    description: 'Full-stack workspace with a React 19 + Electron frontend, Prisma/PostgreSQL, and a Rust Axum backend.',
+    description: 'ALCHEMI is a desktop and web-based automated legacy code transformation platform with human-in-the-loop review, designed to analyze and migrate legacy Java.',
     html_url: 'https://github.com/baanbhaba/project-alchemi',
     stargazers_count: 0,
     forks_count: 0,
@@ -130,7 +130,7 @@ const REPO_DESCRIPTIONS: Record<string, string> = {
   dotfiles: 'Hyprland Rice v2.0 dotfiles with 9 interconnected themes, KDE/Qt6 syncing, Neovim, Waybar, Kitty, and Rofi.',
   kuro: 'Hybrid Rust, Electron, and React desktop music player.',
   'personal-website': 'Personal portfolio built with React 19, TypeScript, Vite, Tailwind CSS v4, and Vercel serverless functions.',
-  'project-alchemi': 'Full-stack workspace with a React 19 + Electron frontend, Prisma/PostgreSQL, and a Rust Axum backend.',
+  'project-alchemi': 'ALCHEMI is a desktop and web-based automated legacy code transformation platform with human-in-the-loop review, designed to analyze and migrate legacy Java.',
   'project-vega': 'Native Linux file manager built with Rust and Slint 1.9, featuring parallel directory statting, inotify watching, and git2 status.',
   'retro-cam': 'Android camcorder app built with Kotlin, Jetpack Compose, CameraX, and OpenGL ES 2.0 shaders with 6 camcorder presets.',
 };
