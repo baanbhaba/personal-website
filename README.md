@@ -1,110 +1,120 @@
-# Baan's Corner - Personal Portfolio Platform
+# Baan's Corner — Personal Portfolio
 
-This is my personal project acting as a portfolio of my life. It's where I dump everything I care about — Linux configs, photos, music, and whatever else I'm into at the moment.
+Personal portfolio website for **Anirbaan Haldar** (`baanbhaba`), showcasing photography, Linux/Hyprland dotfiles, GitHub projects, and interactive browser experiments.
 
-Just me, my stuff & peace
-
-[https://baanbhaba.dev](https://baanbhaba.dev)
+Live site: [https://baanbhaba.dev](https://baanbhaba.dev)
 
 ---
 
-## Core System Modules
+## Tech Stack & Dependencies
 
-### 1. Navigation Controller (Navbar)
-The platform uses a top-docked, responsive navigation bar providing fast routing to different subsections of the single-page layout.
-*   **Contextual Scrolling**: Integrated custom scroll-into-view handlers with smooth transition attributes.
-*   **External Integration Links**: Houses high-visibility hyperlinks pointing directly to external configuration resources (e.g., Hyprland Configuration Repositories).
-
-### 2. User Profiles & Imagery (Hero)
-The hero landing stage establishes the user profile identity using dynamic typography pairings and optimized local image rendering.
-*   **Responsive Image Frame**: Displays custom portraits (`/public/me.jpg`) with structural constraints, custom responsive dimensions, and high-performance layout wrappers.
-*   **Profile Highlights**: Introduces the user and key specialties clearly under high typographic contrast.
-
-### 3. Developer Skill Profiling (AboutSection)
-Provides a structured display of the user's focus areas, systems configurations (such as Arch Linux, Hyprland window managers), and development skills. Includes detailed sections profiling personal terminal workflows and text processing tools.
-
-### 4. Photographic Showcase (PhotoFrames)
-A highly polished visual gallery rendering digital photography in structural layouts. 
-*   **Frame Adaptability**: Employs responsive grid layouts to adjust automatically to desktop, tablet, and mobile viewport requirements.
-*   **Display Quality**: Ensures crisp imagery and uniform grid boundaries across differing visual formats.
-
-### 5. Client Interactive Guestbook (Guestbook)
-Includes a modern interactive guestbook form allowing visitors to leave structured entries. Employs robust client-side state handling to display entries sequentially with form field validation.
-
-### 6. Media Audio Simulation (AnalogSynth)
-An integrated custom browser-synthesizer and audio control engine designed to demonstrate full-stack interactive client capabilities and custom Web Audio API or audio playlist controls.
+- **Framework:** React 19 (`react`, `react-dom`)
+- **Language:** TypeScript (`~5.8.2`)
+- **Build Tool:** Vite (`^6.2.3`) with `@vitejs/plugin-react`
+- **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`)
+- **Animations:** Motion (`motion`)
+- **Icons:** Lucide React (`lucide-react`)
+- **Analytics:** Vercel Analytics (`@vercel/analytics/react`)
+- **Deployment / Serverless:** Vercel (`vercel.json` SPA rewrites + `/api/unsplash` serverless function)
 
 ---
 
-## Technology Stack
-
-The platform leverages modern, industry-standard client technology:
-
-| Technology | Purpose | Description |
-| :--- | :--- | :--- |
-| **React 18** | Application Framework | Core component structure, hooks-driven state management, and lifecycle execution. |
-| **Vite** | Build Tooling | High-speed local dev server and optimized rollup compilation pipeline. |
-| **Tailwind CSS** | Styling Engine | Utility-first responsive design framework mapping global variables and typography. |
-| **Motion** | Orchestration | High-performance animation engine rendering smooth transitions, hover effects, and keyframe sequences. |
-| **Lucide React** | Icon Suite | Scalable vector icon library rendering system control cues. |
-
----
-
-## Directory Architecture
+## Directory Structure
 
 ```text
-├── public/                 # Static local assets (images, placeholders)
+.
+├── api/
+│   └── unsplash.ts                 # Vercel serverless proxy for Unsplash user/photo stats
+├── public/
+│   ├── anirbaan_haldar_resume.pdf  # Downloadable résumé linked from Navbar
+│   ├── cat_companion.png           # Cat companion asset
+│   ├── cat_meow_306184.mp3         # Meow audio effect
+│   ├── cursor.svg                  # Custom retro default cursor
+│   ├── ico.png                     # Icon asset
+│   ├── lofi.mp3                    # Ambient lo-fi background track
+│   ├── og-banner.png               # Open Graph / Twitter social preview image
+│   ├── pixel_cat.svg               # 8-bit pixel cat sprite & favicon
+│   └── pointer.svg                 # Custom retro pointer cursor
 ├── src/
-│   ├── components/         # Modular application blocks
-│   │   ├── AboutSection.tsx
-│   │   ├── AnalogSynth.tsx
-│   │   ├── Footer.tsx
-│   │   ├── Guestbook.tsx
-│   │   ├── Hero.tsx
-│   │   ├── Navbar.tsx
-│   │   └── PhotoFrames.tsx
-│   ├── App.tsx             # Root application orchestrator
-│   ├── index.css           # Global typography, import rules, and Tailwind configuration
-│   ├── main.tsx            # DOM mounting entrypoint
-│   └── types.ts            # Centralized TypeScript declarations and interfaces
-├── metadata.json           # Application platform configuration metadata
-├── package.json            # Target dependencies and build script entries
-├── tsconfig.json           # TypeScript compilation configuration
-└── vite.config.ts          # Vite build pipeline configurations
+│   ├── components/
+│   │   ├── AboutSection.tsx        # Interactive Linux terminal, dotfiles viewer & Snake game
+│   │   ├── Footer.tsx              # Site footer with social & source links
+│   │   ├── Guestbook.tsx           # Contact & social links section ("SAY NAMASTE")
+│   │   ├── Hero.tsx                # Hero banner, bio badges & interactive portrait
+│   │   ├── MiniArcade.tsx          # Inline Tic-Tac-Toe (vs bot / 2P) & Reflex Test
+│   │   ├── Navbar.tsx              # Fixed header, lo-fi audio toggle, mute toggle & cat companion
+│   │   ├── PhotoFrames.tsx         # Curated photography gallery, lightbox & live Unsplash stats
+│   │   ├── PixelCatSprite.tsx      # Desktop cursor-following 8-bit pixel cat companion
+│   │   ├── ProjectsPortfolio.tsx   # GitHub repositories grid with static fallback
+│   │   ├── SkillsShowcase.tsx      # Categorized tech & skills matrix
+│   │   └── blackme.png             # Hero portrait image
+│   ├── utils/
+│   │   └── soundEffects.ts         # Web Audio API chimes/pops & meow audio pool
+│   ├── App.tsx                     # Root component, 404 route fallback & Vercel Analytics
+│   ├── index.css                   # Tailwind v4 setup, theme colors, fonts & custom cursors
+│   ├── main.tsx                    # React DOM entry point
+│   ├── react-app-env.d.ts          # TypeScript ambient declarations
+│   └── types.ts                    # Shared TypeScript interfaces (PhotoFrame, GuestbookMessage, Dotfile)
+├── index.html                      # HTML entry point & Open Graph/Twitter meta tags
+├── metadata.json                   # Project metadata
+├── package.json                    # Scripts and dependencies
+├── tsconfig.json                   # TypeScript compiler configuration
+├── vercel.json                     # Vercel rewrite rules for SPA routing
+└── vite.config.ts                  # Vite configuration & path alias (`@`)
 ```
 
 ---
 
-## Installation & Local Execution
+## Architecture & Key Modules
 
-Follow these standard instructions to run the application in a local workspace:
+- **Entry & Routing (`src/main.tsx`, `src/App.tsx`):** Mounts `<App />` into `#root`. Non-root paths render a terminal-themed `404` view, while `/` renders the full single-page layout with `<Analytics />` from `@vercel/analytics/react`.
+- **Navigation & Companion (`src/components/Navbar.tsx`, `src/components/PixelCatSprite.tsx`):** Smooth-scrolls to page sections (`photography`, `about`, `projects`, `skills`), links to `/anirbaan_haldar_resume.pdf`, toggles ambient `/lofi.mp3` playback and global sound mute, and renders a desktop-only cursor-following pixel cat.
+- **Hero (`src/components/Hero.tsx`):** Displays street-sign typography, location/timezone badges (`Hyderabad, TS, India`, `UTC+5:30`), and an interactive portrait (`blackme.png`) that plays meow sounds on click.
+- **Photography (`src/components/PhotoFrames.tsx`, `api/unsplash.ts`):** Renders a curated gallery with a keyboard-navigable lightbox modal and fetches live Unsplash statistics from `/api/unsplash` (which proxies `unsplash.com/napi` endpoints with `Cache-Control` headers).
+- **Terminal, Dotfiles & Arcade (`src/components/AboutSection.tsx`, `src/components/MiniArcade.tsx`):** Provides an interactive terminal (`whoami`, `fastfetch`, etc.), a dotfiles viewer (`dotfiles.conf`, `personal_projects.json`, `future_plans.md`), a canvas-based Retro Snake game, and inline Tic-Tac-Toe and Reflex Test mini-games.
+- **Projects & Skills (`src/components/ProjectsPortfolio.tsx`, `src/components/SkillsShowcase.tsx`):** Fetches public repositories from `https://api.github.com/users/baanbhaba/repos?sort=updated&per_page=100` (with a static `FALLBACK_REPOS` list) and displays a 5-category skills matrix.
+- **Contact & Footer (`src/components/Guestbook.tsx`, `src/components/Footer.tsx`):** Provides direct links to Email, GitHub, LinkedIn, Instagram, and Unsplash.
+- **Audio (`src/utils/soundEffects.ts`):** Synthesizes soft Web Audio API tones for UI interactions and manages a pooled `<audio>` element for `/cat_meow_306184.mp3`.
+
+---
+
+## Setup, Development & Build
 
 ### Prerequisites
-Ensure that the Node.js runtime environment (version 18 or above) and npm package manager are installed.
+- Node.js and `npm`
 
-### 1. Install Dependencies
-Run the package installation command to acquire the defined packages and lockfiles:
+### Install Dependencies
 ```bash
 npm install
 ```
 
-### 2. Launch Local Development Server
-Boot the development server with local compilation active:
+### Run Development Server
+Starts Vite on port `3000` (`0.0.0.0`):
 ```bash
 npm run dev
 ```
-The application will default to the specified host and port (typically `http://localhost:3000`).
 
-### 3. Run Static Code Quality Check (Linter)
-Validate code syntax, type safety, and framework standards:
+### Type-Check / Lint
+Runs TypeScript type checking without emitting files (`tsc --noEmit`):
 ```bash
 npm run lint
 ```
 
-### 4. Build for Production Compilation
-Compile optimized, production-ready static assets under the `dist/` build output folder:
+### Build for Production
+Outputs the production bundle to `dist/`:
 ```bash
 npm run build
 ```
-The static compiler will bundle and tree-shake assets for deployment under high-performance content delivery networks.
 
+### Preview Production Build
+```bash
+npm run preview
+```
+
+### Clean Build Artifacts
+```bash
+npm run clean
+```
+
+### Environment Variables
+- `DISABLE_HMR`: Set to `'true'` to disable Vite HMR and file watching (configured in `vite.config.ts`).
