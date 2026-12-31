@@ -13,7 +13,7 @@ export default function Hero() {
 
   const handleHeroPfpClick = () => {
     playMeowSound();
-    const meows = ["meow meow! 🐾", "purrrr~ 😺", "feed rice! 🍚", "meow! ✨", "namaste meow! 🐾"];
+    const meows = ["meow meow! 🐾", "purrrr~ 😺", "feed rice! 🍚", "meow! ✨", "mrrp?! 🐈", "headpats pls 🫶", "*knocks cup over* ☕", "nap time... 💤", "pspspsps 👀"];
     setHeroMeowText(meows[Math.floor(Math.random() * meows.length)] || "meow meow! 🐾");
     setTimeout(() => setHeroMeowText(null), 2000);
   };
